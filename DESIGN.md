@@ -160,7 +160,7 @@ plainly that **this is an illustration of the idea, not measured data.**
 
 ## 8. Imagery
 
-- **Brand mark:** the black SB glyph, extracted from the current logo and placed on white. The cyan textured background is dropped from the site header. (The favicon stays as it is for now. That's the Safari issue we deferred.)
+- **Brand mark:** the letters SB as a monoline drawing in `ink`, no container. S is two stacked circles of radius 4; B is a stem with two bowls, the lower one wider. In the header it sits at 20px high next to the name. The favicon puts the same drawing on a white rounded tile so it stays visible on dark browser tabs (`scripts/make-icons.py`).
 - **Photos and screenshots:** none yet. If a screenshot of the ISC homepage is added later, it goes in the ISC band at full content width with a 1px `rule` border and no radius.
 - **Social preview:** a 1200×630 image generated at build time with `next/og` (already part of Next): `ink` text on `paper`, name plus the hero statement, and one `signal` square.
 

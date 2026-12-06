@@ -8,7 +8,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-4 md:px-12">
         <Link href="/" className="flex items-center gap-3 text-sm font-semibold">
-          <Logo size={28} />
+          <Logo height={20} />
           <span>{site.name}</span>
         </Link>
         <nav aria-label="Sections" className="flex items-center gap-5 text-sm md:gap-8">
