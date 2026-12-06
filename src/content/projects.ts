@@ -43,7 +43,7 @@ export const projects: Project[] = [
     problem:
       "I needed one page a recruiter can read in under a minute, that I can keep current myself without a dashboard or a second service.",
     decision:
-      "Remove things. The first version used Sanity as a CMS; I replaced it with typed TypeScript content files in the repo, so content is versioned with the code. In the redesign I also removed the animation, theming and icon libraries and folded seven separate pages into one page, with redirects so no old link breaks.",
+      "Keep it simple enough to run alone. All the text lives in plain files in the GitHub repo, so updating the site means editing a file and pushing; Vercel publishes it. In the redesign I removed the animation, dark-mode and icon packages and folded seven pages into one, with redirects so old links still work.",
     outcome:
       "Every update is a commit that Vercel deploys. The home page went from 236 KB to 174 KB of JavaScript (gzipped); most of what is left is React and Next.js themselves.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
