@@ -11,7 +11,7 @@ export const education: EducationEntry[] = [
   {
     title: "Honours Bachelor of Computer Science",
     org: "University of Windsor (Specialization in AI, Minor in Mathematics)",
-    period: "2026–Present",
+    period: "2026 - Present",
     description:
       "First-year student, building a foundation in algorithms, data structures, and applied mathematics ahead of the AI specialization.",
     credentialUrl: "/transcript.pdf",

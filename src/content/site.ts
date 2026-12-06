@@ -1,43 +1,27 @@
 export const site = {
   name: "Sanket Bhatt",
   role: "Computer Science Student",
-  roleLine: "Computer Science student · University of Windsor",
-  availability: "Seeking Summer 2027 co-op · Software / IT",
-  // Amber note beside the availability pill. Set text here to show it, "" to hide it.
-  statusNote: "",
-  location: "Windsor, Ontario, Canada",
-  origin: "Ahmedabad, India",
-  shortIntro:
-    "I build web applications and teach first-year programming labs. Currently studying AI with a minor in Math.",
+  // The hero statement. Keep it to facts a recruiter can check on this page.
+  statement:
+    "Computer Science student at the University of Windsor, specializing in AI. I'm a teaching assistant for COMP 1400 and I'm leading the homepage navigation redesign of the International Student Centre's website.",
+  availability: "Looking for a Summer 2027 co-op in software or IT",
+  location: "Windsor, Ontario",
+  description:
+    "Computer Science student at the University of Windsor. Teaching assistant for COMP 1400, leading the International Student Centre's homepage navigation redesign. Looking for a Summer 2027 co-op.",
   email: "sanketbhatt006@gmail.com",
   social: {
     github: "https://github.com/Sanket0006",
     linkedin: "https://www.linkedin.com/in/sanketbhatt25",
-    instagram: "https://instagram.com/sanket_1225",
-    spotify:
-      "https://open.spotify.com/artist/1VACsWTrn2zGETTrijTl0z?si=lRrB42oaTxKC2kicAt6q9Q",
-    youtube: "https://www.youtube.com/@Sanket_Bhatt",
   },
   // Pages that exist but are hidden from the public. Flip to true to publish.
   features: {
     music: false,
   },
-  nav: [
-    { label: "About", href: "/about" },
-    { label: "Skills", href: "/skills" },
-    { label: "Work", href: "/work" },
-    { label: "Experience", href: "/experience" },
-    { label: "Education", href: "/education" },
-    { label: "Extras", href: "/extras" },
-    { label: "Contact", href: "/contact" },
+  // In-page sections, in page order. The header links to these.
+  sections: [
+    { id: "work", label: "Work" },
+    { id: "experience", label: "Experience" },
+    { id: "education", label: "Education" },
+    { id: "contact", label: "Contact" },
   ],
-  quickFacts: [
-    { label: "University", value: "University of Windsor" },
-    { label: "Specialization", value: "Artificial Intelligence" },
-    { label: "Minor", value: "Mathematics" },
-    { label: "Based in", value: "Windsor, Ontario, Canada" },
-    { label: "Languages", value: "English, Gujarati, Hindi" },
-  ],
-  // [TODO: Formspree form ID — create a form at https://formspree.io and paste the ID here, e.g. "xyzabcd"]
-  formspreeId: "",
 };

@@ -1,52 +1,54 @@
 export type Project = {
   slug: string;
   title: string;
+  /** Where and in what capacity, shown under the title. */
+  context: string;
+  /** One sentence for the home page. Lead with the hard part. */
   summary: string;
-  description: string;
   problem: string;
-  approach: string;
+  /** The hardest decision, or what was actually changed. */
+  decision: string;
+  outcome: string;
   tech: string[];
-  github: string;
-  live: string;
-  featured: boolean;
-  /** Optional path to a cover image in /public, e.g. "/projects/my-app.png" */
-  image?: string;
+  /** Primary link and its label. Say what the link is, not "Live demo". */
+  link?: { href: string; label: string };
+  github?: string;
+  /** Optional screenshot in /public, e.g. "/projects/isc-before.png" */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
-// Empty strings and empty arrays are hidden from the page, so a project can
-// be listed before it has links, a cover image, or a full write-up.
-// Keep the slug URL-friendly (lowercase, hyphenated).
+// Order matters: the first project is the lead and gets the full-width band.
 export const projects: Project[] = [
   {
     slug: "isc-website",
-    title: "ISC Website",
+    title: "ISC homepage navigation",
+    context: "International Student Centre, University of Windsor. Part of my Front Desk Representative role.",
     summary:
-      "Ongoing maintenance and redesign of the International Student Centre's website at the University of Windsor.",
-    description:
-      "Part of my role as a Front Desk Representative at the ISC, helping maintain and redesign the centre's website to better serve international students.",
-    // [TODO: fill in once the redesign has concrete, nameable outcomes]
-    problem: "",
-    approach: "",
-    tech: ["Drupal 7", "HTML/CSS", "Bootstrap"],
-    github: "",
-    live: "https://www.uwindsor.ca/isc",
-    featured: true,
+      "The Centre's homepage made students scan every link to find a service. I'm leading the navigation redesign so they can get to it in seconds.",
+    problem:
+      "The homepage was generic. A student looking for immigration or health-insurance help had to read the links one by one until they hit the right one. It was a linear search.",
+    decision:
+      "Simplify the navigation so key student services are easy to find, without leaving the constraints of the site: the university's Drupal 7 install, its brand standards, and AODA/WCAG accessibility requirements.",
+    outcome:
+      "The homepage is simpler, and people can now get to any content within seconds instead of scanning the whole page.",
+    tech: ["Drupal 7", "HTML/CSS", "Bootstrap", "AODA/WCAG"],
+    link: { href: "https://www.uwindsor.ca/isc", label: "Centre website (uwindsor.ca)" },
   },
   {
     slug: "portfolio-website",
-    title: "This Portfolio",
+    title: "This portfolio",
+    context: "Personal project, built and maintained alone.",
     summary:
-      "A multi-page portfolio with statically generated pages, light and dark themes, and all content kept in typed data files.",
-    description:
-      "Built from scratch with Next.js, React and TypeScript, styled with Tailwind CSS, and deployed on Vercel from GitHub. It started as a static HTML/CSS/JS music page and was rebuilt as a multi-page site.",
+      "A one-page portfolio I can update with a single commit. The interesting part was what I took out.",
     problem:
-      "I wanted one place where recruiters and professors can see who I am and what I've built, and that I can keep up to date myself.",
-    approach:
-      "Pages are statically generated with the Next.js App Router. All copy lives in typed content files, so updating the site never means touching components. Accessibility basics (semantic headings, visible focus states, labelled icon links, reduced-motion support) and performance fixes were handled along the way.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+      "I needed one page a recruiter can read in under a minute, that I can keep current myself without a dashboard or a second service.",
+    decision:
+      "Remove things. The first version used Sanity as a CMS; I replaced it with typed TypeScript content files in the repo, so content is versioned with the code. In the redesign I also removed the animation, theming and icon libraries and folded seven separate pages into one page, with redirects so no old link breaks.",
+    outcome:
+      "Every update is a commit that Vercel deploys. The home page went from 236 KB to 174 KB of JavaScript (gzipped); most of what is left is React and Next.js themselves.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    link: { href: "https://www.sanketbhatt.com", label: "sanketbhatt.com" },
     github: "https://github.com/Sanket0006/sanket-bhatt-portfolio",
-    live: "https://www.sanketbhatt.com",
-    featured: true,
   },
 ];
 
