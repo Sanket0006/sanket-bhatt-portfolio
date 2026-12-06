@@ -1,132 +1,194 @@
-import fs from "node:fs";
-import path from "node:path";
 import Link from "next/link";
-import { Mail, FileDown } from "lucide-react";
-import { Hero } from "@/components/sections/Hero";
-import { SelectedProjects } from "@/components/home/SelectedProjects";
-import { ExperienceSnapshot } from "@/components/home/ExperienceSnapshot";
-import { Stack } from "@/components/home/Stack";
-import { Reveal } from "@/components/ui/Reveal";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
+import { education } from "@/content/education";
 import { skillGroups } from "@/content/skills";
+import { Section } from "@/components/Section";
+import { SearchDiagram } from "@/components/SearchDiagram";
+import { ExternalLink } from "@/components/ExternalLink";
+import { CV_HREF, hasCv } from "@/lib/cv";
 
-const explore = [
-  { href: "/about", label: "About" },
-  { href: "/skills", label: "Skills" },
-  { href: "/work", label: "Work" },
-  { href: "/education", label: "Education" },
-  { href: "/extras", label: "Extras" },
-];
-
-// The CV buttons only render once public/cv.pdf exists, so the page never
-// ships a dead link. Checked at build time; adding the file triggers a deploy.
-const CV_HREF = "/cv.pdf";
-const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
+const grid = "mx-auto grid max-w-[1200px] grid-cols-1 gap-x-6 px-6 md:grid-cols-12 md:px-12";
 
 export default function Home() {
+  const [lead, ...rest] = projects;
+
   return (
     <>
-      <Hero
-        name={site.name}
-        roleLine={site.roleLine}
-        availability={site.availability}
-        statusNote={site.statusNote}
-        intro={site.shortIntro}
-        email={site.email}
-        github={site.social.github}
-        linkedin={site.social.linkedin}
-        cvHref={hasCv ? CV_HREF : undefined}
-      />
-
-      <SelectedProjects projects={projects} />
-
-      <ExperienceSnapshot experience={experience} />
-
-      <Stack skillGroups={skillGroups} />
-
-      <section className="px-5 py-10 sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3">
-          <div className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-            Explore
-          </div>
-          <nav aria-label="Explore" className="flex flex-wrap gap-x-5 gap-y-2">
-            {explore.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm text-muted transition-colors hover:text-accent"
+      {/* Hero */}
+      <div className={`${grid} pb-14 pt-12 md:pb-28 md:pt-28`}>
+        <div className="md:col-span-8 md:col-start-4">
+          <h1 className="text-xl font-bold tracking-[-0.02em] md:text-2xl">{site.name}</h1>
+          <p className="mt-5 max-w-[34em] md:mt-6 md:text-md">{site.statement}</p>
+          <p className="mt-8 flex items-center gap-3 text-sm font-medium">
+            <span aria-hidden className="inline-block size-2.5 bg-signal" />
+            {site.availability}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+            {hasCv ? (
+              <a
+                href={CV_HREF}
+                className="rounded-[var(--radius-btn)] bg-signal px-5 py-3 font-semibold text-ink transition-colors hover:bg-signal-hover"
               >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+                Download CV (PDF)
+              </a>
+            ) : (
+              <a href="/transcript.pdf" className="link font-medium">
+                Transcript (PDF)
+              </a>
+            )}
+            <a href={`mailto:${site.email}`} className="link">
+              {site.email}
+            </a>
+            <ExternalLink href={site.social.github}>GitHub</ExternalLink>
+            <ExternalLink href={site.social.linkedin}>LinkedIn</ExternalLink>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <section className="px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <Reveal direction="up">
-            <div className="rounded-2xl glass p-10 sm:p-12">
-              <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
+      {/* Work: the lead project breaks out of the column onto a full-width band */}
+      <section id="work" aria-labelledby="work-label">
+        <div className="bg-wash py-16 md:py-24">
+          <div className={grid}>
+            <h2
+              id="work-label"
+              className="mb-6 text-xs font-medium text-graphite md:col-span-3 md:mb-0"
+            >
+              Work
+            </h2>
+            <div className="md:col-span-5">
+              <h3 className="text-lg font-semibold">{lead.title}</h3>
+              <p className="mt-2 text-sm text-graphite">{lead.context}</p>
+              <dl className="mt-8 space-y-6">
                 <div>
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-                    Contact
-                  </div>
-                  <h2 className="font-display text-2xl font-medium sm:text-3xl">Let&apos;s talk</h2>
-                  <p className="mx-auto mt-2 max-w-sm text-sm text-muted sm:mx-0">
-                    Open to new projects, collaborations, or just a chat. Reach out any time.
-                  </p>
+                  <dt className="text-sm font-semibold">Problem</dt>
+                  <dd className="mt-1 max-w-[62ch]">{lead.problem}</dd>
                 </div>
-                <div className="flex flex-col items-center gap-4 sm:items-end">
-                  <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-                    >
-                      <Mail size={15} />
-                      {site.email}
-                    </a>
-                    {hasCv && (
-                      <a
-                        href={CV_HREF}
-                        target="_blank"
-                        rel="noopener"
-                        className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium transition-colors hover:border-accent"
-                      >
-                        <FileDown size={15} />
-                        Download CV
-                      </a>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={site.social.github}
-                      target="_blank"
-                      rel="noopener"
-                      aria-label="GitHub"
-                      className="flex h-9 w-9 items-center justify-center rounded-full glass text-muted transition-colors hover:border-accent hover:text-foreground"
-                    >
-                      <GithubIcon size={16} />
-                    </a>
-                    <a
-                      href={site.social.linkedin}
-                      target="_blank"
-                      rel="noopener"
-                      aria-label="LinkedIn"
-                      className="flex h-9 w-9 items-center justify-center rounded-full glass text-muted transition-colors hover:border-accent hover:text-foreground"
-                    >
-                      <LinkedinIcon size={16} />
-                    </a>
-                  </div>
+                <div>
+                  <dt className="text-sm font-semibold">What I&apos;m changing</dt>
+                  <dd className="mt-1 max-w-[62ch]">{lead.decision}</dd>
                 </div>
+                <div>
+                  <dt className="text-sm font-semibold">Outcome</dt>
+                  <dd className="mt-1 max-w-[62ch]">{lead.outcome}</dd>
+                </div>
+              </dl>
+              <p className="mt-6 text-sm text-graphite">{lead.tech.join(", ")}</p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                <Link href={`/projects/${lead.slug}`} className="link font-medium">
+                  Read the case study
+                </Link>
+                {lead.link && <ExternalLink href={lead.link.href}>{lead.link.label}</ExternalLink>}
               </div>
             </div>
-          </Reveal>
+            <div className="mt-12 md:col-span-4 md:mt-0 md:pl-6">
+              <SearchDiagram />
+            </div>
+          </div>
         </div>
+
+        {rest.map((p) => (
+          <div key={p.slug} className={`${grid} py-16`}>
+            <div className="md:col-span-6 md:col-start-4">
+              <h3 className="text-md font-semibold">{p.title}</h3>
+              <p className="mt-2 max-w-[62ch]">{p.summary}</p>
+              <p className="mt-3 text-sm text-graphite">{p.tech.join(", ")}</p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                <Link href={`/projects/${p.slug}`} className="link font-medium">
+                  Read the case study
+                </Link>
+                {p.github && <ExternalLink href={p.github}>Source on GitHub</ExternalLink>}
+              </div>
+            </div>
+          </div>
+        ))}
       </section>
+
+      <div className="border-t border-rule" />
+
+      <Section id="experience" label="Experience">
+        <ol className="divide-y divide-rule border-b border-rule">
+          {experience.map((e) => (
+            <li key={e.title} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
+              <p className="tnum text-sm text-graphite md:col-span-3">{e.period}</p>
+              <div className="md:col-span-5">
+                <h3 className="font-semibold">{e.title}</h3>
+                <p className="text-sm text-graphite">{e.org}</p>
+                {e.bullets ? (
+                  <ul className="mt-3 space-y-1.5 text-sm">
+                    {e.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-3 text-sm">{e.description}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="skills" label="Skills">
+        <dl className="divide-y divide-rule border-b border-rule">
+          {skillGroups.map((g) => (
+            <div key={g.title} className="grid gap-x-6 gap-y-1 py-4 first:pt-0 md:grid-cols-8">
+              <dt className="text-sm text-graphite md:col-span-3">{g.title}</dt>
+              <dd className="md:col-span-5">{g.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="education" label="Education">
+        <ol className="divide-y divide-rule border-b border-rule">
+          {education.map((e) => (
+            <li key={e.title} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
+              <p className="tnum text-sm text-graphite md:col-span-3">{e.period}</p>
+              <div className="md:col-span-5">
+                <h3 className="font-semibold">{e.title}</h3>
+                <p className="text-sm text-graphite">{e.org}</p>
+                {e.credentialUrl && (
+                  <p className="mt-2 text-sm">
+                    {e.credentialUrl.startsWith("http") ? (
+                      <ExternalLink href={e.credentialUrl}>{e.credentialLabel ?? "Credential"}</ExternalLink>
+                    ) : (
+                      <a href={e.credentialUrl} className="link">
+                        {e.credentialLabel ?? "Credential"}
+                      </a>
+                    )}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="contact" label="Contact">
+        <p className="max-w-[30ch] text-lg font-semibold">
+          The fastest way to reach me is email.
+        </p>
+        <a
+          href={`mailto:${site.email}`}
+          className="link mt-4 inline-block break-all text-md md:text-lg"
+        >
+          {site.email}
+        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+          {hasCv && (
+            <a
+              href={CV_HREF}
+              className="link font-medium"
+            >
+              Download CV (PDF)
+            </a>
+          )}
+          <ExternalLink href={site.social.linkedin}>LinkedIn</ExternalLink>
+          <ExternalLink href={site.social.github}>GitHub</ExternalLink>
+        </div>
+      </Section>
     </>
   );
 }

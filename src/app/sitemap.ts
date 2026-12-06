@@ -5,18 +5,7 @@ import { site } from "@/content/site";
 const siteUrl = "https://www.sanketbhatt.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
-    "",
-    "/about",
-    "/skills",
-    "/work",
-    "/experience",
-    "/education",
-    "/extras",
-    "/contact",
-  ]
-    .concat(site.features.music ? ["/music"] : [])
-    .map((path) => ({
+  const routes = ["", ...(site.features.music ? ["/music"] : [])].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date(),
   }));
@@ -26,5 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  return [...routes, ...projectRoutes];
 }

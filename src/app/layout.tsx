@@ -1,77 +1,48 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
-import { ThemeProvider } from "@/components/layout/ThemeProvider";
-import { AmbientBackground } from "@/components/layout/AmbientBackground";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { PageTransition } from "@/components/layout/PageTransition";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
   display: "swap",
 });
 
 const siteUrl = "https://www.sanketbhatt.com";
+const title = `${site.name} | ${site.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: `${site.name} | ${site.role}`,
-    template: `%s | ${site.name}`,
-  },
-  description: site.shortIntro,
-  keywords: [
-    "Sanket Bhatt",
-    "Computer Science",
-    "University of Windsor",
-    "AI",
-    "Web Developer",
-    "Portfolio",
-  ],
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
   authors: [{ name: site.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} | ${site.role}`,
-    description: site.shortIntro,
+    title,
+    description: site.description,
     url: siteUrl,
     siteName: site.name,
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} | ${site.role}`,
-    description: site.shortIntro,
-  },
+  twitter: { card: "summary_large_image", title, description: site.description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
-    >
-      <body className="relative min-h-screen">
-        <ThemeProvider>
-          <ScrollProgress />
-          <AmbientBackground />
-          <Header />
-          <main className="relative z-10">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <div className="relative z-10">
-            <Footer />
-          </div>
-        </ThemeProvider>
+    <html lang="en" className={`${schibsted.variable} antialiased`}>
+      <body className="min-h-screen bg-paper text-ink">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="content">{children}</main>
+        <Footer />
       </body>
     </html>
   );

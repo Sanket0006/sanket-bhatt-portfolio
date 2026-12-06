@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
-import { GithubIcon } from "@/components/ui/BrandIcons";
 import { projects, getProjectBySlug } from "@/content/projects";
+import { SearchDiagram } from "@/components/SearchDiagram";
+import { ExternalLink } from "@/components/ExternalLink";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -22,8 +21,12 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
+
+const grid = "mx-auto grid max-w-[1200px] grid-cols-1 gap-x-6 px-6 md:grid-cols-12 md:px-12";
+const label = "mb-3 text-xs font-medium text-graphite md:col-span-3 md:mb-0 md:pt-1";
 
 export default async function ProjectPage({
   params,
@@ -34,92 +37,68 @@ export default async function ProjectPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const validLink = (href?: string) => Boolean(href) && !href!.startsWith("[TODO");
-  const imageUrl = project.image;
+  const parts = [
+    { label: "Problem", body: project.problem },
+    { label: slug === "isc-website" ? "What I'm changing" : "Decision", body: project.decision },
+    { label: "Outcome", body: project.outcome },
+  ];
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-28 sm:px-8">
-      <Reveal direction="up">
-        <Link
-          href="/work"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-        >
-          <ArrowLeft size={14} />
-          Back to work
-        </Link>
-
-        <h1 className="font-display text-4xl font-medium sm:text-5xl">
-          {project.title}
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">
-          {project.summary}
+    <article className="pb-24">
+      <div className={`${grid} pb-12 pt-16 md:pt-24`}>
+        <p className={label}>
+          <Link href="/#work" className="link">
+            All work
+          </Link>
         </p>
-
-        {project.tech.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tech.map((t, i) => (
-              <span
-                key={`${project.slug}-tech-${i}`}
-                className="rounded-full border border-surface-border px-3 py-1 text-xs text-muted"
-              >
-                {t}
-              </span>
-            ))}
+        <div className="md:col-span-8">
+          <h1 className="text-xl font-bold tracking-[-0.02em] md:text-2xl">{project.title}</h1>
+          <p className="mt-4 text-sm text-graphite">{project.context}</p>
+          <p className="mt-6 max-w-[34em] text-md">{project.summary}</p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            {project.link && <ExternalLink href={project.link.href}>{project.link.label}</ExternalLink>}
+            {project.github && <ExternalLink href={project.github}>Source on GitHub</ExternalLink>}
           </div>
-        )}
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          {validLink(project.github) && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full glass px-5 py-2.5 text-sm transition-colors hover:border-accent"
-            >
-              <GithubIcon size={14} />
-              Source
-            </a>
-          )}
-          {validLink(project.live) && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90"
-            >
-              Live demo
-              <ArrowUpRight size={14} />
-            </a>
-          )}
         </div>
+      </div>
 
-        {imageUrl && (
-          <div className="relative mt-14 aspect-video w-full overflow-hidden rounded-2xl glass">
-            <Image src={imageUrl} alt="" fill className="object-cover" />
+      {project.image && (
+        <div className={`${grid} pb-12`}>
+          <div className="md:col-span-8 md:col-start-4">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              className="w-full border border-rule"
+            />
           </div>
-        )}
-
-        <div className="mt-14 space-y-10">
-          <div>
-            <h2 className="font-display text-xl font-medium">Overview</h2>
-            <p className="mt-3 leading-relaxed text-muted">
-              {project.description}
-            </p>
-          </div>
-          {project.problem && (
-            <div>
-              <h2 className="font-display text-xl font-medium">The problem</h2>
-              <p className="mt-3 leading-relaxed text-muted">{project.problem}</p>
-            </div>
-          )}
-          {project.approach && (
-            <div>
-              <h2 className="font-display text-xl font-medium">Approach</h2>
-              <p className="mt-3 leading-relaxed text-muted">{project.approach}</p>
-            </div>
-          )}
         </div>
-      </Reveal>
+      )}
+
+      <div className="border-t border-rule">
+        {parts.map((part) => (
+          <div key={part.label} className={`${grid} py-10`}>
+            <h2 className={label}>{part.label}</h2>
+            <p className="max-w-[62ch] md:col-span-6">{part.body}</p>
+          </div>
+        ))}
+        <div className={`${grid} py-10`}>
+          <h2 className={label}>Built with</h2>
+          <p className="md:col-span-6">{project.tech.join(", ")}</p>
+        </div>
+      </div>
+
+      {slug === "isc-website" && (
+        <div className="bg-wash py-16">
+          <div className={grid}>
+            <h2 className={label}>The idea, drawn</h2>
+            <div className="md:col-span-5">
+              <SearchDiagram />
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

@@ -5,64 +5,47 @@ A personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS v
 ## Tech stack
 
 - **Framework:** Next.js 16 (App Router) + TypeScript
-- **Styling:** Tailwind CSS v4
-- **Animation:** Framer Motion
-- **Contact form:** Formspree
+- **Styling:** Tailwind CSS v4, tokens in `src/app/globals.css`, rules in `DESIGN.md`
+- **Font:** Schibsted Grotesk via `next/font`
 - **Hosting:** Vercel
+- No animation, theming or icon libraries. The only client component is the search diagram.
 
 ## Project structure
 
 ```
+DESIGN.md              # the design system: read before changing any style
+scripts/make-icons.py  # regenerates favicon.ico + apple-icon.png from the SB mark
 src/
   app/
-    page.tsx           # home: hero + links out to every other page
-    about/              # /about
-    skills/             # /skills
-    work/                # /work: project list (cards link to /projects/[slug])
-    experience/          # /experience: work history
-    education/           # /education: transcript + certificate links live here
-    music/               # /music: built but HIDDEN (404) until site.features.music is true
-    extras/              # /extras: music + aviation (Music card appears only when the music page is published)
-    contact/             # /contact
-    projects/[slug]/     # project detail pages
-    not-found.tsx        # custom 404 ("Lost in the clouds")
-    layout.tsx           # everything shared: fonts, theme, header, footer,
-                          # cursor, background, scroll effects
-  components/
-    layout/    # header, footer, cursor, scroll effects, theme toggle
-    sections/  # Hero, About, Skills, Projects, Experience, Education,
-               # Extras, Contact (each is a reusable component; every
-               # /page.tsx above just imports its content file and renders one)
-    home/      # landing-page-only sections: SelectedProjects,
-               # ExperienceSnapshot, Stack (condensed previews, not used
-               # on the dedicated /work, /experience, /skills pages)
-    ui/        # shared building blocks (Reveal, Card, SectionHeading, …)
-  content/     # ALL site content, this is what you edit
+    page.tsx           # the whole site: hero, work, experience, skills, education, contact
+    projects/[slug]/   # case study pages
+    music/             # built but HIDDEN (404) until site.features.music is true
+    opengraph-image.tsx # social preview image, generated at build
+    icon.svg           # the SB mark
+    not-found.tsx      # custom 404 ("Lost in the clouds")
+  components/          # Header, Footer, Logo, Section, SearchDiagram, ExternalLink
+  content/             # ALL site content, this is what you edit
+  lib/cv.ts            # shows the CV link only when public/cv.pdf exists
 ```
 
-Nav order: About, Skills, Work, Experience, Education, Extras, Contact.
+Old routes (`/work`, `/experience`, `/education`, `/skills`, `/contact`, `/about`, `/extras`) permanently redirect to the matching section of the home page (see `next.config.ts`).
 
 ## Editing content
 
-Everything is in `src/content/`:
-
 | File | What it controls |
 |---|---|
-| `site.ts` | Name, hero copy, availability line, amber status note (`statusNote`), `features` flags (e.g. publish the Music page), email, social links, nav, quick facts, Formspree ID |
-| `about.ts` | Bio paragraphs, photo path |
-| `projects.ts` | The 4 project cards + their detail pages |
-| `skills.ts` | Skill groups (Languages, Frameworks, Tools, Currently Learning) |
-| `experience.ts` | Work history entries |
-| `education.ts` | School/certifications, including the transcript and certificate links |
-| `extras.ts` | Music and Stratosphere (aviation content page) |
-
-To add an image (photo, project cover, transcript PDF): drop the file in `/public`, then reference its path as a string (e.g. `/profile.jpg`) in the relevant content file.
+| `site.ts` | Name, hero statement, availability line, email, social links, `features` flags |
+| `projects.ts` | Case studies. The first one is the lead and gets the full-width band. Each has problem / decision / outcome |
+| `experience.ts` | Work history (most recent first) |
+| `skills.ts` | Skill groups |
+| `education.ts` | Degree and certificates, including transcript and certificate links |
 
 ## Transcript, CV & certificate links
 
-- **Transcript:** `sanketbhatt.com/transcript.pdf` is served automatically by Next.js if a file exists at `public/transcript.pdf`, just drop the file there, no code change needed. If it's missing, that URL falls through to the custom 404 page.
-- **CV:** drop your CV at `public/cv.pdf`. The Hero "CV" button and the Contact section's "Download CV" link only appear once that file exists (checked at build time, so adding the file and pushing is enough). The CV is the same for every application, so there is no separate resume.
-- **Certificates:** `education.ts` entries have an optional `credentialUrl` + `credentialLabel`. The University of Windsor entry points at `/transcript.pdf`; the CS50x/CS50P entries point directly at their official `certificates.cs50.io` verification links.
+- **CV:** drop it at `public/cv.pdf` and push. The orange "Download CV (PDF)" button and the header CV link appear automatically (checked at build time). Until then the hero shows a transcript link instead.
+- **Transcript:** `public/transcript.pdf`.
+- **Certificates:** `education.ts` entries have an optional `credentialUrl` + `credentialLabel`.
+- **Project screenshot:** add `image: { src, alt, width, height }` to a project in `projects.ts` and put the file in `public/`.
 
 ## Run locally
 
@@ -82,13 +65,10 @@ Opens at `http://localhost:3000`. Not required day-to-day, the normal workflow i
 
 ## Content checklist (TODO)
 
-- [ ] **About** → your photo (`src/content/about.ts` → `photoUrl`)
-- [ ] **Projects** → ISC Website has no `github`/`live` link and no `problem`/`approach` write-up yet (all hidden until filled). Add more projects to `src/content/projects.ts` as you build them; anything left empty is simply not shown
-- [ ] **Extras** → Stratosphere page URL (`src/content/extras.ts` → `href`)
-- [ ] **Contact** → Formspree form ID (`src/content/site.ts` → `formspreeId`). Until it is set, the contact form is hidden and only the email and social links show
-- [ ] **Music** → when ready, set `features.music` to `true` in `src/content/site.ts` to publish `/music` (and its card on `/extras`)
-- [ ] **Transcript** → drop the PDF at `public/transcript.pdf`
-- [ ] **CV** → drop the PDF at `public/cv.pdf` (the CV buttons stay hidden until it exists)
+- [ ] **CV** → `public/cv.pdf`
+- [ ] **ISC** → a before/after screenshot of the homepage, and one sentence on the hardest decision (`projects.ts`)
+- [ ] **Stratosphere** → when it has a URL, bring back an Extras section
+- [ ] **Music** → set `features.music` to `true` in `site.ts` to publish `/music`
 
 ## Notes
 
