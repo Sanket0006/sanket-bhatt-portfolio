@@ -132,11 +132,19 @@ There are no project cards.
 | **Footer** | One line: email, GitHub, LinkedIn as text links, then © year. |
 | **Icons** | None in the UI. Text labels instead. lucide-react is removed. |
 
-## 6. Motion
+## 6. Motion and interaction
 
-- No entrance animations, page transitions, scroll reveals, starfield or scroll bar.
-- The only motion on the site: a 120ms underline change on link hover.
-- framer-motion and next-themes are removed.
+Subtle, and always tied to something the reader is doing. One client
+component (`ScrollSpy`) drives the scroll behaviour.
+
+- **Hero entrance:** the four hero lines rise 10px and fade in once on load, staggered 80ms, 600ms each. This is the only motion that isn't triggered by the reader.
+- **Reading progress:** under each margin label, a 48px `rule` line fills with `ink` as you read through that section (desktop only).
+- **Active section:** the header link for the section in view turns `ink` and underlined (`aria-current="location"`). Skills counts as Experience and Courses as Education.
+- **Header border:** the header shows its 1px `rule` border only after the page scrolls.
+- **Copy email:** a quiet button next to the email in Contact, which reads "Copied" for 2 seconds.
+- **Links:** a 120ms underline thickening on hover.
+- With reduced motion turned on, the entrance and all transitions are effectively instant.
+- No scroll reveals, page transitions or parallax.
 
 ## 7. Imagery
 

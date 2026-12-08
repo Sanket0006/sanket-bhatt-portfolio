@@ -7,6 +7,8 @@ import { courses } from "@/content/courses";
 import { skillGroups } from "@/content/skills";
 import { Section } from "@/components/Section";
 import { ExternalLink } from "@/components/ExternalLink";
+import { SectionLabel } from "@/components/SectionLabel";
+import { CopyEmail } from "@/components/CopyEmail";
 import { CV_HREF, hasCv } from "@/lib/cv";
 
 const grid = "mx-auto grid max-w-[1200px] grid-cols-1 gap-x-6 px-6 md:grid-cols-12 md:px-12";
@@ -19,13 +21,13 @@ export default function Home() {
       {/* Hero */}
       <div className={`${grid} pb-14 pt-12 md:pb-28 md:pt-28`}>
         <div className="md:col-span-8 md:col-start-4">
-          <h1 className="text-xl font-bold tracking-[-0.02em] md:text-2xl">{site.name}</h1>
-          <p className="mt-5 max-w-[34em] md:mt-6 md:text-md">{site.statement}</p>
-          <p className="mt-8 flex items-center gap-3 text-sm font-medium">
+          <h1 className="rise text-xl font-bold tracking-[-0.02em] md:text-2xl">{site.name}</h1>
+          <p className="rise mt-5 max-w-[34em] md:mt-6 md:text-md" style={{ animationDelay: "80ms" }}>{site.statement}</p>
+          <p className="rise mt-8 flex items-center gap-3 text-sm font-medium" style={{ animationDelay: "160ms" }}>
             <span aria-hidden className="inline-block size-2.5 bg-signal" />
             {site.availability}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+          <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm" style={{ animationDelay: "240ms" }}>
             {hasCv ? (
               <a
                 href={CV_HREF}
@@ -48,15 +50,10 @@ export default function Home() {
       </div>
 
       {/* Work: the lead project sits on a full-width band, the one break from the column */}
-      <section id="work" aria-labelledby="work-label">
+      <section id="work" data-section="work" data-nav="work" aria-labelledby="work-label">
         <div className="bg-wash py-16 md:py-24">
           <div className={grid}>
-            <h2
-              id="work-label"
-              className="mb-6 text-xs font-medium text-graphite md:col-span-3 md:mb-0"
-            >
-              Work
-            </h2>
+            <SectionLabel id="work" label="Work" />
             <div className="md:col-span-7">
               <h3 className="text-lg font-semibold">{lead.title}</h3>
               <p className="mt-2 text-sm text-graphite">{lead.context}</p>
@@ -128,7 +125,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section id="skills" label="Skills">
+      <Section id="skills" label="Skills" nav="experience">
         <dl className="divide-y divide-rule border-b border-rule">
           {skillGroups.map((g) => (
             <div key={g.title} className="grid gap-x-6 gap-y-1 py-4 first:pt-0 md:grid-cols-8">
@@ -164,7 +161,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section id="courses" label="Courses">
+      <Section id="courses" label="Courses" nav="education">
         <ol className="divide-y divide-rule border-b border-rule">
           {courses.map((c) => (
             <li key={c.title} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
@@ -187,12 +184,12 @@ export default function Home() {
         <p className="max-w-[30ch] text-lg font-semibold">
           The fastest way to reach me is email.
         </p>
-        <a
-          href={`mailto:${site.email}`}
-          className="link mt-4 inline-block break-all text-md md:text-lg"
-        >
-          {site.email}
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a href={`mailto:${site.email}`} className="link break-all text-md md:text-lg">
+            {site.email}
+          </a>
+          <CopyEmail email={site.email} />
+        </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
           {hasCv && (
             <a

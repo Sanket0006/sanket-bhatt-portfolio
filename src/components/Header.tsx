@@ -3,9 +3,15 @@ import { Logo } from "@/components/Logo";
 import { site } from "@/content/site";
 import { CV_HREF, hasCv } from "@/lib/cv";
 
+const navLink =
+  "text-graphite underline-offset-[6px] transition-colors hover:text-ink aria-[current]:text-ink aria-[current]:underline";
+
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+    <header
+      data-header
+      className="sticky top-0 z-40 border-b border-transparent bg-paper transition-colors duration-200 data-[scrolled]:border-rule"
+    >
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-4 md:px-12">
         <Link href="/" className="flex items-center gap-3 text-sm font-semibold">
           <Logo height={20} />
@@ -16,15 +22,14 @@ export function Header() {
             <Link
               key={s.id}
               href={`/#${s.id}`}
-              className={`hover:underline hover:underline-offset-4 ${
-                s.id === "work" || s.id === "contact" ? "" : "hidden md:inline"
-              }`}
+              data-nav-link={s.id}
+              className={`${navLink} ${s.id === "work" || s.id === "contact" ? "" : "hidden md:inline"}`}
             >
               {s.label}
             </Link>
           ))}
           {hasCv && (
-            <a href={CV_HREF} className="font-semibold hover:underline hover:underline-offset-4">
+            <a href={CV_HREF} className="font-semibold hover:underline hover:underline-offset-[6px]">
               CV
             </a>
           )}

@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollSpy } from "@/components/ScrollSpy";
 
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="content">{children}</main>
         <Footer />
+        <ScrollSpy />
       </body>
     </html>
   );

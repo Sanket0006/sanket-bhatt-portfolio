@@ -85,3 +85,19 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+/* The one orchestrated moment: hero lines rise in once on load. The
+   reduced-motion rule above shortens this to nothing. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
