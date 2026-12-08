@@ -5,7 +5,6 @@ import { experience } from "@/content/experience";
 import { education } from "@/content/education";
 import { skillGroups } from "@/content/skills";
 import { Section } from "@/components/Section";
-import { SearchDiagram } from "@/components/SearchDiagram";
 import { ExternalLink } from "@/components/ExternalLink";
 import { CV_HREF, hasCv } from "@/lib/cv";
 
@@ -47,7 +46,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Work: the lead project breaks out of the column onto a full-width band */}
+      {/* Work: the lead project sits on a full-width band, the one break from the column */}
       <section id="work" aria-labelledby="work-label">
         <div className="bg-wash py-16 md:py-24">
           <div className={grid}>
@@ -57,7 +56,7 @@ export default function Home() {
             >
               Work
             </h2>
-            <div className="md:col-span-5">
+            <div className="md:col-span-7">
               <h3 className="text-lg font-semibold">{lead.title}</h3>
               <p className="mt-2 text-sm text-graphite">{lead.context}</p>
               <dl className="mt-8 space-y-6">
@@ -81,9 +80,6 @@ export default function Home() {
                 </Link>
                 {lead.link && <ExternalLink href={lead.link.href}>{lead.link.label}</ExternalLink>}
               </div>
-            </div>
-            <div className="mt-12 md:col-span-4 md:mt-0 md:pl-6">
-              <SearchDiagram />
             </div>
           </div>
         </div>
@@ -115,6 +111,7 @@ export default function Home() {
               <div className="md:col-span-5">
                 <h3 className="font-semibold">{e.title}</h3>
                 <p className="text-sm text-graphite">{e.org}</p>
+                {e.intro && <p className="mt-3 text-sm">{e.intro}</p>}
                 {e.bullets ? (
                   <ul className="mt-3 space-y-1.5 text-sm">
                     {e.bullets.map((b) => (

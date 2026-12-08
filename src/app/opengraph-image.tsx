@@ -22,8 +22,9 @@ export default function OpengraphImage() {
       >
         <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: "-0.02em" }}>{site.name}</div>
         <div style={{ fontSize: 34, lineHeight: 1.35, maxWidth: 940, color: "#0F1B2D" }}>
-          Computer Science, University of Windsor. Teaching assistant for COMP 1400.
-          Leading the International Student Centre&apos;s homepage navigation redesign.
+          Computer Science, University of Windsor. Teaching assistant for the
+          first-year programming course. Leading the International Student
+          Centre&apos;s homepage navigation redesign.
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: "#4B5567" }}>
           <div style={{ width: 18, height: 18, background: "#FF4F00" }} />

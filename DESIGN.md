@@ -12,7 +12,7 @@ laptop, and within one scroll on a phone.
 redesign is that finding things went from a linear search to a binary
 search. The site works the same way. Every section is labelled in the
 left margin, so you can jump straight to it instead of reading top to
-bottom. One component, the search diagram, makes that idea literal.
+bottom.
 
 Light only. No theme toggle.
 
@@ -31,15 +31,14 @@ Five colours. Every one has a single job.
 | `rule`     | `#D5D9E0` | 1px dividers between list rows. Decorative only, never text. |
 | `signal`   | `#FF4F00` | The accent. International orange, the colour of flight recorders and runway markings. |
 
-**`signal` appears in exactly three places on the whole site:**
+**`signal` appears in exactly two places on the whole site** (three counting the social preview image):
 
 1. **Hero availability mark.** A small solid square before "Looking for a Summer 2027 co-op".
 2. **The CV button.** Solid `signal` fill with `ink` text (5.2:1). It's the only filled button on the site.
-3. **The "found" cell in the search diagram** (section 6).
 
 `signal` is 3.3:1 on white, so it's never used for text. It's only used as
 a fill or a mark next to `ink` text. Links, hover and focus states all use
-`ink`, so the accent count stays at three.
+`ink`, so the accent stays rare.
 
 **Removed:** purple, cyan, both glows, the starfield, the gradient scroll
 bar, glass, and dark mode.
@@ -90,7 +89,7 @@ desktop 1440
 |            [Download CV]  email  GitHub  LinkedIn          |
 |                                                           |
 |▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ wash, full bleed ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓|
-|▓ Work      ISC website                 [search diagram]  ▓|
+|▓ Work      International Student Centre website          ▓|
 |▓           problem / decision / outcome                  ▓|
 |▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓|
 |            This portfolio (smaller, one paragraph)        |
@@ -104,14 +103,14 @@ desktop 1440
 
 The ISC case study is the only element that leaves the content column.
 It runs edge to edge on a `wash` band, its headline starts in column 4
-like everything else, and the search diagram sits in columns 9–12.
+like everything else, and the content runs to column 10.
 It's the one part of the page that's visibly heavier than everything
 else, which is the point: it's the strongest work.
 
 ### Unequal weight
 
 There are no project cards.
-- **ISC:** the full band, with problem, hardest decision, outcome and the diagram.
+- **ISC:** the full band, with problem, what changed, and outcome.
 - **This portfolio:** a plain text block half that height.
 - **Experience:** a ledger. Date in the left column, role and organisation on the right, two lines of detail, separated by 1px `rule` lines.
 
@@ -133,38 +132,19 @@ There are no project cards.
 | **Footer** | One line: email, GitHub, LinkedIn as text links, then © year. |
 | **Icons** | None in the UI. Text labels instead. lucide-react is removed. |
 
-## 6. The search diagram (the one memorable thing)
-
-A small, user-driven diagram in the ISC band that draws Sanket's own
-description of the redesign:
-
-- A row of 16 square cells, labelled like homepage links.
-- A two-position switch: **Before** / **After**.
-- **Before** steps through the cells one by one in `graphite`.
-- **After** halves the range each step until it lands, and that cell fills with `signal`.
-- A counter reads "Looked at 11 links" vs "Looked at 4 links".
-
-Caption, in his words: *"Before, finding something meant scanning every link
-in order. After, people get to it within seconds."* The caption also says
-plainly that **this is an illustration of the idea, not measured data.**
-
-- It's plain React and CSS, with no library.
-- It only animates when the user presses the switch.
-- With reduced motion, it shows the final state with no steps.
-
-## 7. Motion
+## 6. Motion
 
 - No entrance animations, page transitions, scroll reveals, starfield or scroll bar.
-- The only motion on the site: the search diagram (user-triggered) and a 120ms colour change on link hover.
+- The only motion on the site: a 120ms underline change on link hover.
 - framer-motion and next-themes are removed.
 
-## 8. Imagery
+## 7. Imagery
 
 - **Brand mark:** the letters SB as a monoline drawing in `ink`, no container. S is two stacked circles of radius 4; B is a stem with two bowls, the lower one wider. In the header it sits at 20px high next to the name. The favicon puts the same drawing on a white rounded tile so it stays visible on dark browser tabs (`scripts/make-icons.py`).
 - **Photos and screenshots:** none yet. If a screenshot of the ISC homepage is added later, it goes in the ISC band at full content width with a 1px `rule` border and no radius.
 - **Social preview:** a 1200×630 image generated at build time with `next/og` (already part of Next): `ink` text on `paper`, name plus the hero statement, and one `signal` square.
 
-## 9. Information architecture (behaviour change)
+## 8. Information architecture (behaviour change)
 
 The current site has seven nav pages for about four screens of content. The new one:
 
@@ -178,3 +158,9 @@ The current site has seven nav pages for about four screens of content. The new 
 | `/transcript.pdf`, CS50 links | Unchanged |
 
 No old URL breaks; each one redirects.
+
+## 9. Copy rules
+
+- Write for a recruiter who doesn't know the university. Never use an internal code alone: give the course or office its real name first ("Introduction to Algorithms and Programming I (COMP 1400)", "International Student Centre", not "ISC").
+- Expand standards on first use: "web accessibility requirements (Ontario's AODA and WCAG)".
+- No jokes or metaphors in the work descriptions. State the problem, what changed and the result.

@@ -3,11 +3,11 @@ export const site = {
   role: "Computer Science Student",
   // The hero statement. Keep it to facts a recruiter can check on this page.
   statement:
-    "Computer Science student at the University of Windsor, specializing in AI. I'm a teaching assistant for COMP 1400 and I'm leading the homepage navigation redesign of the International Student Centre's website.",
+    "Computer Science student at the University of Windsor, specializing in Artificial Intelligence. I'm a teaching assistant for the first-year programming course, Introduction to Algorithms and Programming I, and I'm leading the homepage navigation redesign of the university's International Student Centre website.",
   availability: "Looking for a Summer 2027 co-op in software or IT",
   location: "Windsor, Ontario",
   description:
-    "Computer Science student at the University of Windsor. Teaching assistant for COMP 1400, leading the International Student Centre's homepage navigation redesign. Looking for a Summer 2027 co-op.",
+    "Computer Science student at the University of Windsor. Teaching assistant for the first-year programming course and leading the International Student Centre's homepage navigation redesign. Looking for a Summer 2027 co-op.",
   email: "sanketbhatt006@gmail.com",
   social: {
     github: "https://github.com/Sanket0006",

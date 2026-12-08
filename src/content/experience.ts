@@ -15,13 +15,13 @@ export type ExperienceEntry = {
 // Most recent first.
 export const experience: ExperienceEntry[] = [
   {
-    title: "Teaching Assistant, COMP 1400",
-    org: "University of Windsor",
+    title: "Teaching Assistant",
+    org: "School of Computer Science, University of Windsor",
     period: "October 2026 - Present",
     description:
-      "Lab assistant and marker for COMP 1400, an introductory C programming course.",
+      "Lab assistant and marker for Introduction to Algorithms and Programming I (COMP 1400), the first-year programming course taught in C.",
     intro:
-      "Teaching Assistant for COMP 1400, an introductory C programming course, under Dr. Kalyani Selvarajah.",
+      "Introduction to Algorithms and Programming I (COMP 1400), the first-year programming course taught in C, under Dr. Kalyani Selvarajah.",
     bullets: [
       "Assist students in weekly labs with C programming, debugging, and problem-solving.",
       "Grade labs and assignments with clear feedback on code logic and style.",
@@ -37,7 +37,7 @@ export const experience: ExperienceEntry[] = [
       "Frontline support for international students, plus maintaining and redesigning the Centre's Drupal 7 website.",
     bullets: [
       "Provide frontline support to international students on immigration, health insurance and general enquiries.",
-      "Maintain and redesign the Centre's Drupal 7 website in line with university brand and accessibility (AODA/WCAG) standards.",
+      "Maintain and redesign the Centre's Drupal 7 website in line with university brand standards and web accessibility requirements (Ontario's AODA and WCAG).",
       "Leading a redesign of the homepage navigation to make key student services easier to find.",
     ],
     skills: ["Drupal 7", "HTML/CSS", "Bootstrap", "Web Accessibility", "Student Services"],

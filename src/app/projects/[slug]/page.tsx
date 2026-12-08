@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/content/projects";
-import { SearchDiagram } from "@/components/SearchDiagram";
 import { ExternalLink } from "@/components/ExternalLink";
 
 export function generateStaticParams() {
@@ -88,17 +87,6 @@ export default async function ProjectPage({
           <p className="md:col-span-6">{project.tech.join(", ")}</p>
         </div>
       </div>
-
-      {slug === "isc-website" && (
-        <div className="bg-wash py-16">
-          <div className={grid}>
-            <h2 className={label}>The idea, drawn</h2>
-            <div className="md:col-span-5">
-              <SearchDiagram />
-            </div>
-          </div>
-        </div>
-      )}
     </article>
   );
 }

@@ -21,17 +21,17 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "isc-website",
-    title: "ISC homepage navigation",
-    context: "International Student Centre, University of Windsor. Part of my Front Desk Representative role.",
+    title: "International Student Centre website",
+    context: "Homepage navigation redesign, University of Windsor. Part of my Front Desk Representative role.",
     summary:
       "The Centre's homepage made students scan every link to find a service. I'm leading the navigation redesign so they can get to it in seconds.",
     problem:
-      "The homepage was generic. A student looking for immigration or health-insurance help had to read the links one by one until they hit the right one. It was a linear search.",
+      "The homepage was generic. A student looking for immigration or health-insurance help had to read the links one by one until they found the right one.",
     decision:
-      "Simplify the navigation so key student services are easy to find, without leaving the constraints of the site: the university's Drupal 7 install, its brand standards, and AODA/WCAG accessibility requirements.",
+      "Simplify the navigation so key student services are easy to find, without leaving the constraints of the site: the university's Drupal 7 content management system, its brand standards, and web accessibility requirements (Ontario's AODA and WCAG).",
     outcome:
       "The homepage is simpler, and people can now get to any content within seconds instead of scanning the whole page.",
-    tech: ["Drupal 7", "HTML/CSS", "Bootstrap", "AODA/WCAG"],
+    tech: ["Drupal 7", "HTML/CSS", "Bootstrap", "Web accessibility (AODA, WCAG)"],
     link: { href: "https://www.uwindsor.ca/isc", label: "Centre website (uwindsor.ca)" },
   },
   {
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     title: "This portfolio",
     context: "Personal project, built and maintained alone.",
     summary:
-      "A one-page portfolio I can update with a single commit. The interesting part was what I took out.",
+      "A one-page portfolio built with Next.js and TypeScript, maintained entirely through GitHub.",
     problem:
       "I needed one page a recruiter can read in under a minute, that I can keep current myself without a dashboard or a second service.",
     decision:
