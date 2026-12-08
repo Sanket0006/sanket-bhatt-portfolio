@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { education } from "@/content/education";
+import { courses } from "@/content/courses";
 import { skillGroups } from "@/content/skills";
 import { Section } from "@/components/Section";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -155,6 +156,25 @@ export default function Home() {
                         {e.credentialLabel ?? "Credential"}
                       </a>
                     )}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="courses" label="Courses">
+        <ol className="divide-y divide-rule border-b border-rule">
+          {courses.map((c) => (
+            <li key={c.title} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
+              <p className="text-sm text-graphite md:col-span-3">{c.provider}</p>
+              <div className="md:col-span-5">
+                <h3 className="font-semibold">{c.title}</h3>
+                <p className="mt-1 text-sm">{c.description}</p>
+                {c.certificateUrl && (
+                  <p className="mt-2 text-sm">
+                    <ExternalLink href={c.certificateUrl}>View certificate</ExternalLink>
                   </p>
                 )}
               </div>

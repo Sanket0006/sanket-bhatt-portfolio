@@ -17,7 +17,7 @@ DESIGN.md              # the design system: read before changing any style
 scripts/make-icons.py  # regenerates favicon.ico + apple-icon.png from the SB mark
 src/
   app/
-    page.tsx           # the whole site: hero, work, experience, skills, education, contact
+    page.tsx           # the whole site: hero, work, experience, skills, education, courses, contact
     projects/[slug]/   # case study pages
     music/             # built but HIDDEN (404) until site.features.music is true
     opengraph-image.tsx # social preview image, generated at build
@@ -38,13 +38,14 @@ Old routes (`/work`, `/experience`, `/education`, `/skills`, `/contact`, `/about
 | `projects.ts` | Case studies. The first one is the lead and gets the full-width band. Each has problem / decision / outcome |
 | `experience.ts` | Work history (most recent first) |
 | `skills.ts` | Skill groups |
-| `education.ts` | Degree and certificates, including transcript and certificate links |
+| `education.ts` | Formal education only (the degree), including the transcript link |
+| `courses.ts` | Online courses (CS50x, CS50P) with certificate links |
 
 ## Transcript, CV & certificate links
 
 - **CV:** drop it at `public/cv.pdf` and push. The orange "Download CV (PDF)" button and the header CV link appear automatically (checked at build time). Until then the hero shows a transcript link instead.
 - **Transcript:** `public/transcript.pdf`.
-- **Certificates:** `education.ts` entries have an optional `credentialUrl` + `credentialLabel`.
+- **Certificates:** `courses.ts` entries have an optional `certificateUrl`.
 - **Project screenshot:** add `image: { src, alt, width, height }` to a project in `projects.ts` and put the file in `public/`.
 
 ## Run locally
