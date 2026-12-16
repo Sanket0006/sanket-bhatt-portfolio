@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
-import { experience } from "@/content/experience";
+import { currentExperience } from "@/content/experience";
 import { education } from "@/content/education";
 import { courses } from "@/content/courses";
 import { extracurriculars } from "@/content/extracurriculars";
@@ -132,7 +132,7 @@ export default function Home() {
 
       <Section id="experience" label="Experience">
         <ol className="divide-y divide-rule border-b border-rule">
-          {experience.filter((e) => !e.archived).map((e) => (
+          {currentExperience.map((e) => (
             <li key={`${e.title}-${e.period}`} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
               <p className="tnum text-sm text-graphite md:col-span-3">{e.period}</p>
               <div className="md:col-span-5">
@@ -150,39 +150,13 @@ export default function Home() {
                 )}
                 {e.link && (
                   <p className="mt-3 text-sm">
-                    <ExternalLink href={e.link.href}>{e.link.label}</ExternalLink>
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="archive" label="Archive" nav="experience">
-        <p className="mb-6 max-w-[62ch] text-sm text-graphite">
-          Past terms of roles I still hold, kept here as a record.
-        </p>
-        <ol className="divide-y divide-rule border-b border-rule">
-          {experience.filter((e) => e.archived).map((e) => (
-            <li key={`${e.title}-${e.period}`} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
-              <p className="tnum text-sm text-graphite md:col-span-3">{e.period}</p>
-              <div className="md:col-span-5">
-                <h3 className="font-semibold">{e.title}</h3>
-                <p className="text-sm text-graphite">{e.org}</p>
-                {e.intro && <p className="mt-3 text-sm">{e.intro}</p>}
-                {e.bullets ? (
-                  <ul className="mt-3 space-y-1.5 text-sm">
-                    {e.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  !e.intro && <p className="mt-3 text-sm">{e.description}</p>
-                )}
-                {e.link && (
-                  <p className="mt-3 text-sm">
-                    <ExternalLink href={e.link.href}>{e.link.label}</ExternalLink>
+                    {e.link.href.startsWith("/") ? (
+                      <Link href={e.link.href} className="link">
+                        {e.link.label}
+                      </Link>
+                    ) : (
+                      <ExternalLink href={e.link.href}>{e.link.label}</ExternalLink>
+                    )}
                   </p>
                 )}
               </div>

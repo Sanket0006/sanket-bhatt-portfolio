@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 // One scroll listener for the whole page:
 // - sets data-scrolled on the header once the page moves (shows its border)
 // - marks the header link of the section in view with aria-current
 // - sets --p (0..1) on each section's margin rule as you read through it
 export function ScrollSpy() {
+  // Re-run on every page change: each page has its own sections (or none).
+  const pathname = usePathname();
+
   useEffect(() => {
     const header = document.querySelector<HTMLElement>("[data-header]");
     const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")];
@@ -49,7 +53,7 @@ export function ScrollSpy() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

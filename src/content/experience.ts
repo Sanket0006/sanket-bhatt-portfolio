@@ -12,7 +12,7 @@ export type ExperienceEntry = {
   skills?: string[];
   /** Optional public link for the role, e.g. the site you work on. */
   link?: { href: string; label: string };
-  /** Past terms of a role that continues: shown in the Archive section as proof. */
+  /** Past terms of a role that continues: shown on /archive as a record. */
   archived?: boolean;
 };
 
@@ -25,7 +25,8 @@ export const experience: ExperienceEntry[] = [
     description:
       "Teaching assistant for Introduction to Algorithms and Programming II (COMP 1410), the follow-on first-year programming course.",
     intro:
-      "Introduction to Algorithms and Programming II (COMP 1410), the follow-on first-year programming course, under Dr. Shaon Shuvo. Continues my Fall 2026 role on COMP 1400 (see Archive).",
+      "Introduction to Algorithms and Programming II (COMP 1410), the follow-on first-year programming course, under Dr. Shaon Shuvo. Continues my Fall 2026 role on COMP 1400.",
+    link: { href: "/archive", label: "Past TA terms" },
   },
   {
     title: "Teaching Assistant",
@@ -64,3 +65,6 @@ export const experience: ExperienceEntry[] = [
     description: "Supported incoming international students during their transition to the University of Windsor.",
   },
 ];
+
+export const currentExperience = experience.filter((e) => !e.archived);
+export const archivedExperience = experience.filter((e) => e.archived);

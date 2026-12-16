@@ -19,6 +19,7 @@ src/
   app/
     page.tsx           # the whole site: hero, work, extracurriculars, experience, skills, education, courses, contact
     projects/[slug]/   # case study pages
+    archive/           # past terms of ongoing roles (experience entries with archived: true)
     music/             # built but HIDDEN (404) until site.features.music is true
     opengraph-image.tsx # social preview image, generated at build
     icon.svg           # the SB mark
@@ -36,7 +37,7 @@ Old routes (`/work`, `/experience`, `/education`, `/skills`, `/contact`, `/about
 |---|---|
 | `site.ts` | Name, hero statement, availability line, email, social links, `features` flags |
 | `projects.ts` | Case studies. The first one is the lead and gets the full-width band. Each has problem / decision / outcome |
-| `experience.ts` | Work history (most recent first) |
+| `experience.ts` | Work history (most recent first). Set `archived: true` on a past term to move it to /archive |
 | `skills.ts` | Skill groups |
 | `education.ts` | Formal education only (the degree), including the transcript link |
 | `extracurriculars.ts` | Clubs and interests (CPC, music, aviation) with their links |

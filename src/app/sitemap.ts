@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 const siteUrl = "https://www.sanketbhatt.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", ...(site.features.music ? ["/music"] : [])].map((path) => ({
+  const routes = ["", "/archive", ...(site.features.music ? ["/music"] : [])].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date(),
   }));
