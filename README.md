@@ -17,7 +17,7 @@ DESIGN.md              # the design system: read before changing any style
 scripts/make-icons.py  # regenerates favicon.ico + apple-icon.png from the SB mark
 src/
   app/
-    page.tsx           # the whole site: hero, work, experience, skills, education, courses, contact
+    page.tsx           # the whole site: hero, work, extracurriculars, experience, skills, education, courses, contact
     projects/[slug]/   # case study pages
     music/             # built but HIDDEN (404) until site.features.music is true
     opengraph-image.tsx # social preview image, generated at build
@@ -39,6 +39,7 @@ Old routes (`/work`, `/experience`, `/education`, `/skills`, `/contact`, `/about
 | `experience.ts` | Work history (most recent first) |
 | `skills.ts` | Skill groups |
 | `education.ts` | Formal education only (the degree), including the transcript link |
+| `extracurriculars.ts` | Clubs and interests (CPC, music, aviation) with their links |
 | `courses.ts` | Online courses (CS50x, CS50P) with certificate links |
 
 ## Transcript, CV & certificate links
@@ -68,7 +69,8 @@ Opens at `http://localhost:3000`. Not required day-to-day, the normal workflow i
 
 - [ ] **CV** → `public/cv.pdf`
 - [ ] **ISC** → a before/after screenshot of the homepage, and one sentence on the hardest decision (`projects.ts`)
-- [ ] **Stratosphere** → when it has a URL, bring back an Extras section
+- [ ] **Stratosphere** → add its link in `extracurriculars.ts`
+- [ ] **Construction note** → set `constructionNote` to `""` in `site.ts` when the site is finished
 - [ ] **Music** → set `features.music` to `true` in `site.ts` to publish `/music`
 
 ## Notes

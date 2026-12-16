@@ -10,7 +10,7 @@ const sectionRedirects: [string, string][] = [
   ["/skills", "/#skills"],
   ["/contact", "/#contact"],
   ["/about", "/"],
-  ["/extras", "/"],
+  ["/extras", "/#extracurriculars"],
 ];
 
 const nextConfig: NextConfig = {

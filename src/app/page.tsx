@@ -4,6 +4,7 @@ import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { education } from "@/content/education";
 import { courses } from "@/content/courses";
+import { extracurriculars } from "@/content/extracurriculars";
 import { skillGroups } from "@/content/skills";
 import { Section } from "@/components/Section";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -46,6 +47,11 @@ export default function Home() {
             <ExternalLink href={site.social.github}>GitHub</ExternalLink>
             <ExternalLink href={site.social.linkedin}>LinkedIn</ExternalLink>
           </div>
+          {site.constructionNote && (
+            <p className="rise mt-10 max-w-[64ch] text-sm text-graphite" style={{ animationDelay: "320ms" }}>
+              {site.constructionNote}
+            </p>
+          )}
         </div>
       </div>
 
@@ -100,6 +106,29 @@ export default function Home() {
       </section>
 
       <div className="border-t border-rule" />
+
+      <Section id="extracurriculars" label="Extracurriculars">
+        <ol className="divide-y divide-rule border-b border-rule">
+          {extracurriculars.map((x) => (
+            <li key={x.name} className="grid gap-x-6 gap-y-1 py-6 first:pt-0 md:grid-cols-8">
+              <p className="text-sm text-graphite md:col-span-3">{x.role}</p>
+              <div className="md:col-span-5">
+                <h3 className="font-semibold">{x.name}</h3>
+                <p className="mt-1 text-sm">{x.description}</p>
+                {x.links.length > 0 && (
+                  <p className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                    {x.links.map((l) => (
+                      <ExternalLink key={l.href} href={l.href}>
+                        {l.label}
+                      </ExternalLink>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       <Section id="experience" label="Experience">
         <ol className="divide-y divide-rule border-b border-rule">
