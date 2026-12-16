@@ -12,6 +12,8 @@ export type ExperienceEntry = {
   skills?: string[];
   /** Optional public link for the role, e.g. the site you work on. */
   link?: { href: string; label: string };
+  /** Past terms of a role that continues: shown in the Archive section as proof. */
+  archived?: boolean;
 };
 
 // Most recent first.
@@ -19,7 +21,17 @@ export const experience: ExperienceEntry[] = [
   {
     title: "Teaching Assistant",
     org: "School of Computer Science, University of Windsor",
-    period: "October 2026 - Present",
+    period: "Winter 2027",
+    description:
+      "Teaching assistant for Introduction to Algorithms and Programming II (COMP 1410), the follow-on first-year programming course.",
+    intro:
+      "Introduction to Algorithms and Programming II (COMP 1410), the follow-on first-year programming course, under Dr. Shaon Shuvo. Continues my Fall 2026 role on COMP 1400 (see Archive).",
+  },
+  {
+    title: "Teaching Assistant",
+    org: "School of Computer Science, University of Windsor",
+    period: "October 2026 - December 2026",
+    archived: true,
     description:
       "Lab assistant and marker for Introduction to Algorithms and Programming I (COMP 1400), the first-year programming course taught in C.",
     intro:
