@@ -10,6 +10,8 @@ export type ExperienceEntry = {
   bullets?: string[];
   /** Optional skills used in the role, shown as chips on the full page. */
   skills?: string[];
+  /** Optional public link for the role, e.g. the site you work on. */
+  link?: { href: string; label: string };
 };
 
 // Most recent first.
@@ -41,6 +43,7 @@ export const experience: ExperienceEntry[] = [
       "Leading a redesign of the homepage navigation to make key student services easier to find.",
     ],
     skills: ["Drupal 7", "HTML/CSS", "Bootstrap", "Web Accessibility", "Student Services"],
+    link: { href: "https://www.uwindsor.ca/isc", label: "uwindsor.ca/isc" },
   },
   {
     title: "Peer Mentor",

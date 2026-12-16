@@ -32,7 +32,7 @@ export const projects: Project[] = [
     outcome:
       "The homepage is simpler, and people can now get to any content within seconds instead of scanning the whole page.",
     tech: ["Drupal 7", "HTML/CSS", "Bootstrap", "Web accessibility (AODA, WCAG)"],
-    link: { href: "https://www.uwindsor.ca/isc", label: "Centre website (uwindsor.ca)" },
+    link: { href: "https://www.uwindsor.ca/isc", label: "uwindsor.ca/isc" },
   },
   {
     slug: "portfolio-website",

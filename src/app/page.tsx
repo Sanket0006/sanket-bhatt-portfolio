@@ -148,6 +148,11 @@ export default function Home() {
                 ) : (
                   <p className="mt-3 text-sm">{e.description}</p>
                 )}
+                {e.link && (
+                  <p className="mt-3 text-sm">
+                    <ExternalLink href={e.link.href}>{e.link.label}</ExternalLink>
+                  </p>
+                )}
               </div>
             </li>
           ))}
@@ -173,6 +178,8 @@ export default function Home() {
               <div className="md:col-span-5">
                 <h3 className="font-semibold">{e.title}</h3>
                 <p className="text-sm text-graphite">{e.org}</p>
+                {e.program && <p className="text-sm text-graphite">{e.program}</p>}
+                {e.standing && <p className="tnum mt-3 text-sm font-medium">{e.standing}</p>}
                 {e.credentialUrl && (
                   <p className="mt-2 text-sm">
                     {e.credentialUrl.startsWith("http") ? (
