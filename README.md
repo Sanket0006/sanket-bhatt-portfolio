@@ -69,7 +69,6 @@ Opens at `http://localhost:3000`. Not required day-to-day, the normal workflow i
 
 - [ ] **CV** → `public/cv.pdf`
 - [ ] **ISC** → a before/after screenshot of the homepage, and one sentence on the hardest decision (`projects.ts`)
-- [ ] **Stratosphere** → add its link in `extracurriculars.ts`
 - [ ] **Construction note** → set `constructionNote` to `""` in `site.ts` when the site is finished
 - [ ] **Music** → set `features.music` to `true` in `site.ts` to publish `/music`
 

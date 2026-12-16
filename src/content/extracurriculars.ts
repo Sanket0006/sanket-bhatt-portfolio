@@ -27,7 +27,6 @@ export const extracurriculars: Extracurricular[] = [
     role: "Aviation",
     name: "Stratosphere Aviation",
     description: "An aviation content page I run.",
-    // Add { href, label } here once the page has a public link.
-    links: [],
+    links: [{ href: "https://www.instagram.com/stratosphere.aviation/", label: "Instagram" }],
   },
 ];
